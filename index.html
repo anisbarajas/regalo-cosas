@@ -59,6 +59,17 @@ header p{font-size:18px;color:var(--muted);max-width:620px;margin:0 0 8px}
 .cats button small{font-weight:700;opacity:.75;margin-left:3px}
 .empty{margin:30px 0;padding:22px;text-align:center;background:#fff;border:3px dashed var(--pink);border-radius:20px;font-weight:800}
 .item[hidden]{display:none}
+.avail{display:flex;gap:8px;margin-top:12px}
+.avail button{flex:1;min-width:0;font:800 13.5px 'Nunito',sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:7px 6px;cursor:pointer;white-space:nowrap}
+.avail button[aria-pressed=true]{background:var(--ink);color:#fff}
+.avail button small{font-weight:700;opacity:.75;margin-left:3px}
+.item{position:relative}
+.item.ap .pic img,.item.ap .pic video{filter:grayscale(.85);opacity:.6}
+.item.ap{box-shadow:0 6px 0 #b9b3c9;border-color:#b9b3c9}
+.ribbon{position:absolute;top:12px;left:-6px;z-index:2;background:var(--ink);color:#fff;font:800 14px 'Nunito',sans-serif;padding:5px 14px 5px 12px;border-radius:0 999px 999px 0;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.item.big .ribbon{font:600 22px 'Fredoka',sans-serif;padding:10px 24px 10px 16px;top:16px;background:#e0457b}
+.item.big .pic{outline:0}
+
 
 .count{margin:26px 0 0;font-family:'Fredoka';font-size:26px;font-weight:600}
 .grid{margin-top:12px;padding-bottom:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
@@ -110,7 +121,7 @@ footer{padding-bottom:60px}
     </div>
     <div class="step">
       <h3><span class="num">3</span>Pasa por ello</h3>
-      <p>Las cosas están cerca de Santa Tere, por la glorieta Colón, sobre Av. Américas. No aparto nada: se las doy a la primera persona que venga. 🏃</p>
+      <p>Las cosas están cerca de Santa Tere, por la glorieta Colón, sobre Av. Américas. Lo que está en “Disponible” se lo lleva la primera persona que venga. 🏃 Lo marcado como 🔒 Apartado ya tiene dueñ@.</p>
     </div>
   </section>
 
@@ -166,6 +177,7 @@ footer{padding-bottom:60px}
 
   <div class="filters">
     <input type="search" id="q" placeholder="🔍 Buscar: lámpara, bici, maleta…" aria-label="Buscar cosas" autocomplete="off">
+    <div class="avail" id="avail"></div>
     <div class="cats" id="cats"></div>
   </div>
   <div class="count" id="count"></div>
@@ -185,65 +197,65 @@ footer{padding-bottom:60px}
 <script>
 const colors=['var(--pink)','var(--teal)','var(--purple)','var(--orange)','#e6a800'];
 const items=[
- {t:'Mecedora de cuerda estilo Acapulco',d:'Mecedora de metal negro con tejido de cuerda en negro y franja de colores (azul, turquesa, amarillo, vino y blanco).',imgs:['72.jpg'],cat:['hogar','jardin'],chip:'Usada'},
- {t:'Horno tostador Black+Decker',d:'Horno eléctrico de mesa con tres perillas (temperatura, función y tiempo) y funciones de hornear, mantener caliente, asar y tostar. Incluye charola y parrilla.',imgs:['68.jpg','69.jpg','70.jpg'],cat:['hogar'],chip:'Usado · funciona'},
- {t:'Lámpara de noche de pingüino',d:'Luz suave que cambia de color con un toquecito. Perfecta para cuarto de niñ@s o buró.',imgs:['01.jpg'],video:'pinguino.mp4',cat:['luz'],chip:'Usado · funciona'},
+ {t:'Mecedora de cuerda estilo Acapulco',d:'Mecedora de metal negro con tejido de cuerda en negro y franja de colores (azul, turquesa, amarillo, vino y blanco).',imgs:['72.jpg'],cat:['hogar','jardin'],chip:'Usada',ap:1,big:1},
+ {t:'Horno tostador Black+Decker',d:'Horno eléctrico de mesa con tres perillas (temperatura, función y tiempo) y funciones de hornear, mantener caliente, asar y tostar. Incluye charola y parrilla.',imgs:['68.jpg','69.jpg','70.jpg'],cat:['hogar'],chip:'Usado · funciona',ap:1},
+ {t:'Lámpara de noche de pingüino',d:'Luz suave que cambia de color con un toquecito. Perfecta para cuarto de niñ@s o buró.',imgs:['01.jpg'],video:'pinguino.mp4',cat:['luz'],chip:'Usado · funciona',ap:1},
  {t:'Luces de cortesía para puerta de auto',d:'Set de 4 piezas, con sensor magnético que se enciende al abrir la puerta. Con instrucciones.',imgs:['02.jpg','03.jpg'],cat:['luz'],chip:'En su caja · funcionan'},
  {t:'Banco de concreto y madera',d:'Asiento de concreto con tres patas de madera. Sirve de banco, mesita lateral o para plantas.',imgs:['04.jpg'],cat:['hogar'],chip:'Usado'},
- {t:'Lámpara de escritorio con lupa (Steren)',d:'Cuello flexible, lupa con tapa y luz integrada. Ideal para manualidades o lectura de letra chiquita.',imgs:['05.jpg','06.jpg'],cat:['luz','manu'],chip:'Usada · funciona'},
+ {t:'Lámpara de escritorio con lupa (Steren)',d:'Cuello flexible, lupa con tapa y luz integrada. Ideal para manualidades o lectura de letra chiquita.',imgs:['05.jpg','06.jpg'],cat:['luz','manu'],chip:'Usada · funciona',ap:1},
  {t:'Cafetera Oster programable',d:'Con pantalla para programar la hora del colado. Ojo: le falta la jarra.',imgs:['08.jpg','07.jpg'],cat:['hogar'],chip:'Usada · sin jarra'},
- {t:'Cafetera Oster chica (5 tazas)',d:'Jarra de vidrio, compacta y sencilla.',imgs:['09.jpg'],cat:['hogar'],chip:'Usada · funciona'},
- {t:'Exprimidor de cítricos Proctor Silex',d:'Eléctrico, con jarra graduada de hasta 1 litro.',imgs:['10.jpg'],cat:['hogar'],chip:'Usado · funciona'},
- {t:'Bocina Bluetooth Airamp MC-1201',d:'Portátil, con luces RGB, pantalla y correa. Incluye su caja.',imgs:['11.jpg'],cat:['luz'],chip:'Con su caja · funciona'},
- {t:'Luz LED de seguridad con sensor de movimiento',d:'Marca Lepower, doble cabezal ajustable para exterior. Sigue en su caja, con las piezas en bolsa.',imgs:['12.jpg'],cat:['luz'],chip:'En su caja · funciona'},
- {t:'Wyze Bulb Cam',d:'Cámara en foco (socket E26) con luz de 800 lúmenes y diseño telescópico. También tiene sensor de movimiento e identificador de objetos. Incluye su caja.',imgs:['13.jpg'],cat:['luz'],chip:'Con su caja · funciona'},
- {t:'Nebulizador compresor Nebucor P-103',d:'Para niños y adultos. Incluye su caja.',imgs:['14.jpg'],cat:['salud'],chip:'Con su caja · funciona'},
- {t:'Audífonos Logitech con micrófono',d:'Diadema con micrófono, ideales para videollamadas y clases en línea. En su empaque.',imgs:['15.jpg'],cat:['luz'],chip:'En su empaque · funcionan'},
+ {t:'Cafetera Oster chica (5 tazas)',d:'Jarra de vidrio, compacta y sencilla.',imgs:['09.jpg'],cat:['hogar'],chip:'Usada · funciona',ap:1},
+ {t:'Exprimidor de cítricos Proctor Silex',d:'Eléctrico, con jarra graduada de hasta 1 litro.',imgs:['10.jpg'],cat:['hogar'],chip:'Usado · funciona',ap:1},
+ {t:'Bocina Bluetooth Airamp MC-1201',d:'Portátil, con luces RGB, pantalla y correa. Incluye su caja.',imgs:['11.jpg'],cat:['luz'],chip:'Con su caja · funciona',ap:1},
+ {t:'Luz LED de seguridad con sensor de movimiento',d:'Marca Lepower, doble cabezal ajustable para exterior. Sigue en su caja, con las piezas en bolsa.',imgs:['12.jpg'],cat:['luz'],chip:'En su caja · funciona',ap:1},
+ {t:'Wyze Bulb Cam',d:'Cámara en foco (socket E26) con luz de 800 lúmenes y diseño telescópico. También tiene sensor de movimiento e identificador de objetos. Incluye su caja.',imgs:['13.jpg'],cat:['luz'],chip:'Con su caja · funciona',ap:1},
+ {t:'Nebulizador compresor Nebucor P-103',d:'Para niños y adultos. Incluye su caja.',imgs:['14.jpg'],cat:['salud'],chip:'Con su caja · funciona',ap:1},
+ {t:'Audífonos Logitech con micrófono',d:'Diadema con micrófono, ideales para videollamadas y clases en línea. En su empaque.',imgs:['15.jpg'],cat:['luz'],chip:'En su empaque · funcionan',ap:1},
  {t:'Ventosa para vidrio (Fumetax)',d:'Ventosa de succión con asa, 118 mm de diámetro, soporta hasta 40 kg. Con su caja.',imgs:['16.jpg'],cat:['hogar'],chip:'Con su caja'},
- {t:'Dos calefactores de ambiente',d:'Uno chico rojo (Ambient) y uno tipo torre (Master Craft). Se regalan juntos o por separado.',imgs:['17.jpg'],cat:['hogar'],chip:'Usados · funcionan'},
+ {t:'Dos calefactores de ambiente',d:'Uno chico rojo (Ambient) y uno tipo torre (Master Craft). Se regalan juntos o por separado.',imgs:['17.jpg'],cat:['hogar'],chip:'Usados · funcionan',ap:1},
  {t:'Bomba de pie inflable (Quechua)',d:'Para inflar colchones, kayaks, albercas y similares. Con manguera.',imgs:['18.jpg'],cat:['viaje','bici'],chip:'Usada · funciona'},
- {t:'Tijera de podar de brazo largo (Schmidt)',d:'Para ramas y arbustos.',imgs:['19.jpg'],cat:['jardin'],chip:'Usada · funciona'},
- {t:'Productos de bici variados',d:'Cámaras 700x25/28 con válvula francesa (y una de 700x38), porta botella azul, reflejantes de tobillo, diablitos, palancas para llanta y un mini tripié para celular.',imgs:['20.jpg','21.jpg','22.jpg','23.jpg'],cat:['bici'],chip:'Varias piezas'},
- {t:'Kit de bordado',d:'Aguja mágica (punch needle) en su empaque, bastidores de madera, estambre de colores, fieltro y tela, y una cajita con agujas.',imgs:['24.jpg'],cat:['manu'],chip:'Varias piezas'},
+ {t:'Tijera de podar de brazo largo (Schmidt)',d:'Para ramas y arbustos.',imgs:['19.jpg'],cat:['jardin'],chip:'Usada · funciona',ap:1},
+ {t:'Productos de bici variados',d:'Cámaras 700x25/28 con válvula francesa (y una de 700x38), porta botella azul, reflejantes de tobillo, diablitos, palancas para llanta y un mini tripié para celular.',imgs:['20.jpg','21.jpg','22.jpg','23.jpg'],cat:['bici'],chip:'Varias piezas',ap:1},
+ {t:'Kit de bordado',d:'Aguja mágica (punch needle) en su empaque, bastidores de madera, estambre de colores, fieltro y tela, y una cajita con agujas.',imgs:['24.jpg'],cat:['manu'],chip:'Varias piezas',ap:1},
  {t:'Botas impermeables cubre zapato',d:'Para proteger el calzado de la lluvia y el lodo, con botones para ajustarlas. Hay dos tallas: 40/41 y 44/45.',imgs:['27.jpg','25.jpg','26.jpg'],cat:['bici','viaje'],chip:'2 tallas: 40/41 y 44/45'},
  {t:'Parrilla delantera plegable para bici',d:'Parrilla metálica delantera con resortes y patas con orificios para fijarla a la bicicleta.',imgs:['28.jpg','29.jpg'],cat:['bici'],chip:'Usado'},
  {t:'Bolsa de manubrio para bici',d:'Bolsa para el manubrio con cierres, correas y detalles reflejantes, con varios compartimentos.',imgs:['30.jpg','31.jpg'],cat:['bici'],chip:'Usada'},
- {t:'Cinco mochilas',d:'Dos mochilas grises Qlik (tipo laptop), dos de excursión en azul (una grande y una mediana) y una Abus azul marino impermeable. Se regalan juntas o por separado.',imgs:['32.jpg'],cat:['viaje'],chip:'Usadas'},
- {t:'Sombrilla Decathlon Paruv 160 Windstop',d:'Sombrilla de 160 cm con protección UPF 50+, para dos personas y resistente a viento de hasta 20 km/h. Incluye su funda.',imgs:['34.jpg','33.jpg'],cat:['viaje'],chip:'Con su funda'},
+ {t:'Cinco mochilas',d:'Dos mochilas grises Qlik (tipo laptop), dos de excursión en azul (una grande y una mediana) y una Abus azul marino impermeable. Se regalan juntas o por separado.',imgs:['32.jpg'],cat:['viaje'],chip:'Usadas',ap:1},
+ {t:'Sombrilla Decathlon Paruv 160 Windstop',d:'Sombrilla de 160 cm con protección UPF 50+, para dos personas y resistente a viento de hasta 20 km/h. Incluye su funda.',imgs:['34.jpg','33.jpg'],cat:['viaje'],chip:'Con su funda',ap:1},
  {t:'Alarma inalámbrica para puerta o ventana',d:'Alarma con sensor magnético y control remoto, según la caja. Sigue en su caja.',imgs:['35.jpg'],cat:['luz'],chip:'En su caja · funciona'},
  {t:'Mini mochila para perrito (bolsitas de popó)',d:'Mini mochila de mezclilla con parches de estrella, hueso, corazón-mundo y huellita, para llevar las bolsitas de popó en los paseos.',imgs:['36.jpg'],cat:['viaje'],chip:'Usada'},
  {t:'Lámpara LED de brazo articulado',d:'Lámpara LED de barra con brazo articulado negro con resortes y pinza para fijarla al borde de una mesa o escritorio.',imgs:['37.jpg'],cat:['luz'],chip:'Usada · funciona'},
- {t:'Portarretrato de vidrio curvo',d:'Marco horizontal de vidrio curvo con borde biselado y marco metálico plateado.',imgs:['38.jpg'],cat:['hogar'],chip:'Usado'},
+ {t:'Portarretrato de vidrio curvo',d:'Marco horizontal de vidrio curvo con borde biselado y marco metálico plateado.',imgs:['38.jpg'],cat:['hogar'],chip:'Usado',ap:1},
  {t:'Correas para maleta con candado',d:'Dos correas negras largas para asegurar maletas, ambas con candado de combinación tipo TSA.',imgs:['39.jpg'],cat:['viaje'],chip:'Usadas'},
- {t:'Mesa de luz para calcar AMYTY',d:'Tablero de luz plano marca AMYTY con regla en los bordes, útil para calcar, dibujar o bordar.',imgs:['40.jpg'],cat:['luz','manu'],chip:'Usada · funciona'},
- {t:'Pistola para silicón',d:'Pistola eléctrica verde para aplicar silicón caliente, con su cable.',imgs:['41.jpg'],cat:['manu'],chip:'Usada · funciona'},
- {t:'Sobres con burbuja y block de papel albanene',d:'Dos sobres amarillos acolchados con burbuja y un block carta Albanene 90/95 de 25 hojas, marca Rayter.',imgs:['42.jpg'],cat:['manu'],chip:'Papelería'},
- {t:'Repisa de madera roja y verde',d:'Repisa de madera pintada en rojo por dentro y verde por fuera, con tres compartimentos. Para colgar o poner sobre un mueble.',imgs:['43.jpg','44.jpg'],cat:['hogar'],chip:'Usada'},
+ {t:'Mesa de luz para calcar AMYTY',d:'Tablero de luz plano marca AMYTY con regla en los bordes, útil para calcar, dibujar o bordar.',imgs:['40.jpg'],cat:['luz','manu'],chip:'Usada · funciona',ap:1},
+ {t:'Pistola para silicón',d:'Pistola eléctrica verde para aplicar silicón caliente, con su cable.',imgs:['41.jpg'],cat:['manu'],chip:'Usada · funciona',ap:1},
+ {t:'Sobres con burbuja y block de papel albanene',d:'Dos sobres amarillos acolchados con burbuja y un block carta Albanene 90/95 de 25 hojas, marca Rayter.',imgs:['42.jpg'],cat:['manu'],chip:'Papelería',ap:1},
+ {t:'Repisa de madera roja y verde',d:'Repisa de madera pintada en rojo por dentro y verde por fuera, con tres compartimentos. Para colgar o poner sobre un mueble.',imgs:['43.jpg','44.jpg'],cat:['hogar'],chip:'Usada',ap:1},
  {t:'Cosmetiquera colgante Amazon Basics',d:'Bolsa negra de viaje con gancho para colgar, compartimentos de malla y bolsillos con cierre.',imgs:['45.jpg','46.jpg'],cat:['viaje'],chip:'Usada'},
  {t:'Organizador de documentos de viaje Amazon Basics',d:'Cartera con cierre alrededor, compartimentos para tarjetas y documentos, bolsillos de malla y con cierre.',imgs:['48.jpg','47.jpg'],cat:['viaje'],chip:'Usado'},
  {t:'Báscula de baño Sarhome',d:'Báscula digital de vidrio color rosa, con capacidad máxima de 180 kg.',imgs:['49.jpg'],cat:['hogar'],chip:'Usada · funciona'},
- {t:'Dos pares de aletas de natación',d:'Un par naranja con gris (marca Finis) y un par amarillo con correas ajustables.',imgs:['50.jpg'],cat:['bici'],chip:'2 pares'},
+ {t:'Dos pares de aletas de natación',d:'Un par naranja con gris (marca Finis) y un par amarillo con correas ajustables.',imgs:['50.jpg'],cat:['bici'],chip:'2 pares',ap:1},
  {t:'Alcancía de mono con sonido',d:'Alcancía de peluche: mono café con playera naranja y cola larga, que suena cuando le metes dinero. Le faltan las baterías.',imgs:['51.jpg','52.jpg'],cat:['juegos'],chip:'Sin baterías'},
  {t:'Cepillo quita pelusa con base',d:'Cepillo azul con mango y base de plástico para guardarlo y limpiarlo, tipo para quitar pelusa y pelo de ropa o sillones.',imgs:['53.jpg','54.jpg'],cat:['hogar'],chip:'Usado'},
- {t:'Maleta negra Mainstate',d:'Maleta de ruedas con jaladera retráctil y bolsillos frontales con cierre.',imgs:['56.jpg'],cat:['viaje'],chip:'Usada'},
- {t:'Maleta azul marino con detalles café',d:'Maleta de ruedas marca L’equipage Travelware, con jaladera, bolsillos con cierre y esquinas reforzadas.',imgs:['57.jpg'],cat:['viaje'],chip:'Usada'},
- {t:'Bomba eléctrica Coleman Quickpump 120V',d:'Bomba universal para colchones inflables, de 120 V. Sigue en su caja.',imgs:['58.jpg'],cat:['viaje'],chip:'En su caja · funciona'},
+ {t:'Maleta negra Mainstate',d:'Maleta de ruedas con jaladera retráctil y bolsillos frontales con cierre.',imgs:['56.jpg'],cat:['viaje'],chip:'Usada',ap:1},
+ {t:'Maleta azul marino con detalles café',d:'Maleta de ruedas marca L’equipage Travelware, con jaladera, bolsillos con cierre y esquinas reforzadas.',imgs:['57.jpg'],cat:['viaje'],chip:'Usada',ap:1},
+ {t:'Bomba eléctrica Coleman Quickpump 120V',d:'Bomba universal para colchones inflables, de 120 V. Sigue en su caja.',imgs:['58.jpg'],cat:['viaje'],chip:'En su caja · funciona',ap:1},
  {t:'Muletas de aluminio',d:'Par de muletas ajustables con acolchado en las axilas y en las manijas.',imgs:['59.jpg'],cat:['salud'],chip:'Usadas'},
- {t:'Dos colchonetas inflables Intex Jr. Cot',d:'Colchonetas para campar, tamaño Jr. Cot (67 cm x 1.84 m x 17 cm). Siguen en sus cajas.',imgs:['60.jpg'],cat:['viaje'],chip:'En su caja'},
- {t:'Juegos de mesa y rompecabezas',d:'Monopoly, Twister, UNO Stacko, Operando (versión de viaje), No pierdas la calma, Reto Botella, 100 Mexicanos Dijeron, Afortunada, Dungeons & Dragons Starter Set, un rompecabezas XXL de 100 piezas (Ravensburger) y Play with Tools. Se regalan juntos o por separado.',imgs:['61.jpg'],cat:['juegos'],chip:'11 juegos'},
+ {t:'Dos colchonetas inflables Intex Jr. Cot',d:'Colchonetas para campar, tamaño Jr. Cot (67 cm x 1.84 m x 17 cm). Siguen en sus cajas.',imgs:['60.jpg'],cat:['viaje'],chip:'En su caja',ap:1},
+ {t:'Juegos de mesa y rompecabezas',d:'Monopoly, Twister, UNO Stacko, Operando (versión de viaje), No pierdas la calma, Reto Botella, 100 Mexicanos Dijeron, Afortunada, Dungeons & Dragons Starter Set, un rompecabezas XXL de 100 piezas (Ravensburger) y Play with Tools. Se regalan juntos o por separado.',imgs:['61.jpg'],cat:['juegos'],chip:'11 juegos',ap:1},
  {t:'Maceta en forma de corazón',d:'Maceta grande en forma de corazón, ideal para suculentas o cactus pequeños.',imgs:['62.jpg'],cat:['jardin'],chip:'Usada'},
- {t:'Dos banquitos de plástico',d:'Uno morado con verde (Kids II) y uno azul antiderrapante con agarradera. Se regalan juntos o por separado.',imgs:['63.jpg'],cat:['hogar'],chip:'Usados'},
+ {t:'Dos banquitos de plástico',d:'Uno morado con verde (Kids II) y uno azul antiderrapante con agarradera. Se regalan juntos o por separado.',imgs:['63.jpg'],cat:['hogar'],chip:'Usados',ap:1},
  {t:'Maceta en forma de regadera',d:'Maceta decorativa de lámina azul con florecitas caladas y borde plateado.',imgs:['64.jpg','65.jpg'],cat:['jardin'],chip:'Usada'},
  {t:'Termo Hidranur',d:'Termo azul degradado con tapa metálica.',imgs:['66.jpg'],cat:['hogar'],chip:'Usado'},
- {t:'Quemador de incienso de cascada INNOZEN',d:'Quemador de cerámica turquesa con efecto de humo en cascada (backflow). Incluye su caja y una bolsita de conos de incienso.',imgs:['67.jpg'],cat:['hogar'],chip:'Con su caja · funciona'},
- {t:'Tres repisas de madera tipo revistero',d:'Tres repisas de madera con acabado claro y separadores, tipo revistero, para colgar en la pared.',imgs:['71.jpg'],cat:['hogar'],chip:'3 piezas'},
+ {t:'Quemador de incienso de cascada INNOZEN',d:'Quemador de cerámica turquesa con efecto de humo en cascada (backflow). Incluye su caja y una bolsita de conos de incienso.',imgs:['67.jpg'],cat:['hogar'],chip:'Con su caja · funciona',ap:1},
+ {t:'Tres repisas de madera tipo revistero',d:'Tres repisas de madera con acabado claro y separadores, tipo revistero, para colgar en la pared.',imgs:['71.jpg'],cat:['hogar'],chip:'3 piezas',ap:1},
  {t:'Pantalla tejida de mimbre',d:'Pantalla artesanal tejida en mimbre para lámpara, con su aro metálico.',imgs:['73.jpg','74.jpg'],cat:['luz','hogar'],chip:'Usada'},
  {t:'Teclado inalámbrico Miniso',d:'Teclado con teclas redondas en tonos menta, azul y crema. Incluye su caja.',imgs:['75.jpg'],cat:['luz'],chip:'Con su caja · funciona'},
  {t:'Maletín para laptop mini o tablet',d:'Maletín gris oscuro con correa ajustable para el hombro, dos bolsillos frontales con cierre y una entrada para audífonos.',imgs:['76.jpg','77.jpg'],cat:['viaje'],chip:'Usado'}
 ];
 const grid=document.getElementById('grid');
 items.forEach((it,n)=>{
-  const el=document.createElement('article');el.className='item';el.style.setProperty('--c',colors[n%colors.length]);
+  const el=document.createElement('article');el.className='item'+(it.ap?' ap':'')+(it.ap&&it.big?' big':'');if(it.ap){const r=document.createElement('div');r.className='ribbon';r.textContent=it.big?'🔒 ¡Apartada! Muy pedida':'🔒 Apartado';el.appendChild(r)}el.style.setProperty('--c',colors[n%colors.length]);
   const pic=document.createElement('div');pic.className='pic';
   const show=(src)=>{pic.innerHTML='';const i=new Image();i.src='img/'+src;i.alt=it.t;i.loading='lazy';pic.appendChild(i)};
   const showVideo=()=>{pic.innerHTML='';const v=document.createElement('video');v.src=it.video;v.poster='img/01.jpg';v.controls=true;v.playsInline=true;v.muted=true;v.loop=true;pic.appendChild(v);v.play().catch(()=>{})};
@@ -270,7 +282,10 @@ const cats=[['todo','🎁 Todo'],['luz','💡 Luz y electrónica'],['hogar','�
 const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const works=it=>/funciona/.test(it.chip);
 const inCat=(it,c)=>c==='todo'||(c==='funciona'?works(it):it.cat.includes(c));
-let curCat='todo',curQ='';
+let curCat='todo',curQ='',curAv='disp';
+const avOk=it=>curAv==='all'||(curAv==='ap'?!!it.ap:!it.ap);
+const avBox=document.getElementById('avail'),avBtns={};
+[['disp','✅ Disponible'],['ap','🔒 Apartado'],['all','Todo']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.onclick=()=>{curAv=k;update()};avBox.appendChild(b);avBtns[k]=[b,l]});
 const catBox=document.getElementById('cats'),countEl=document.getElementById('count'),emptyEl=document.getElementById('empty');
 const catBtns={};
 cats.forEach(([k,l],i)=>{
@@ -283,13 +298,23 @@ function update(){
   const q=norm(curQ.trim());
   const matchQ=it=>!q||norm(it.t+' '+it.d+' '+it.chip).includes(q);
   let shown=0;
-  items.forEach(it=>{const ok=matchQ(it)&&inCat(it,curCat);it.el.hidden=!ok;if(ok)shown++});
+  items.forEach(it=>{const ok=matchQ(it)&&inCat(it,curCat)&&avOk(it);it.el.hidden=!ok;if(ok)shown++});
   cats.forEach(([k])=>{
-    const [b,l]=catBtns[k];const n=items.filter(it=>matchQ(it)&&inCat(it,k)).length;
+    const [b,l]=catBtns[k];const n=items.filter(it=>matchQ(it)&&inCat(it,k)&&avOk(it)).length;
     b.innerHTML=l+' <small>'+n+'</small>';b.setAttribute('aria-pressed',k===curCat);
   });
-  countEl.textContent=(curCat==='todo'&&!q)?'✨ '+items.length+' cosas para llevarte':'✨ '+shown+' de '+items.length+' cosas';
+  [['disp',it=>!it.ap],['ap',it=>!!it.ap],['all',()=>true]].forEach(([k,f])=>{
+    const [b,l]=avBtns[k];const n=items.filter(it=>matchQ(it)&&inCat(it,curCat)&&f(it)).length;
+    b.innerHTML=l+' <small>'+n+'</small>';b.setAttribute('aria-pressed',k===curAv);
+  });
+  const lbl=curAv==='disp'?'disponibles':curAv==='ap'?'apartadas':'en total';
+  const tot=items.filter(it=>avOk(it)).length;
+  countEl.textContent=(curCat==='todo'&&!q)?'✨ '+shown+' cosas '+(curAv==='all'?'en total':curAv==='ap'?lbl:lbl+' para llevarte'):'✨ '+shown+' de '+tot+' cosas '+lbl;
   emptyEl.hidden=shown>0;
+  if(!shown){
+    const hid=curAv==='disp'&&items.some(it=>it.ap&&matchQ(it)&&inCat(it,curCat));
+    emptyEl.textContent=hid?'🔒 Eso que buscas ya está apartado. Toca “Apartado” o “Todo” para verlo.':'🙈 No encontré nada con eso. Prueba con otra palabra o quita el filtro.';
+  }
 }
 document.getElementById('q').addEventListener('input',e=>{curQ=e.target.value;update()});
 update();
