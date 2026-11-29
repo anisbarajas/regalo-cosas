@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regalo cosas de mi mudanza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff8ec;--ink:#2a2150;--muted:#6a6385;
+  --pink:#ff6b8b;--yellow:#ffc93c;--teal:#19b5a5;--purple:#7a5cff;--orange:#ff8a3d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+h1,h2,h3,.fred{font-family:'Fredoka',system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:relative;padding:40px 0 18px;background:linear-gradient(135deg,#ffe2ea 0%,#fff1c9 55%,#d9f6f1 100%);border-bottom-left-radius:36px;border-bottom-right-radius:36px;overflow:hidden}
+header:before,header:after{content:"";position:absolute;border-radius:50%;opacity:.5}
+header:before{width:180px;height:180px;background:var(--purple);right:-60px;top:-60px;opacity:.18}
+header:after{width:120px;height:120px;background:var(--teal);left:-40px;bottom:-50px;opacity:.22}
+header .wrap{position:relative;z-index:1}
+.tag{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;transform:rotate(-2deg)}
+h1{font-weight:700;font-size:clamp(36px,8vw,60px);line-height:1.05;margin:16px 0 12px}
+h1 em{font-style:normal;color:var(--purple)}
+header p{font-size:18px;color:var(--muted);max-width:620px;margin:0 0 8px}
+
+/* aviso: faltan cosas */
+.more{margin:22px 0 4px;display:flex;gap:12px;align-items:center;background:var(--yellow);color:var(--ink);border-radius:18px;padding:14px 18px;font-weight:800;box-shadow:0 5px 0 rgba(42,33,80,.15);transform:rotate(-.6deg)}
+.more span.big{font-size:28px}
+.more small{display:block;font-weight:600;font-size:14px}
+
+/* pasos */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;padding:26px 0 6px}
+.step{border-radius:22px;padding:18px;color:#fff;position:relative}
+.step:nth-child(1){background:var(--teal)}
+.step:nth-child(2){background:var(--purple)}
+.step:nth-child(3){background:var(--orange)}
+.step h3{margin:0 0 6px;font-size:22px}
+.step p{margin:0;font-size:15px;font-weight:600}
+.step a.wa{display:inline-block;margin-top:10px;background:#fff;color:var(--purple);font-weight:800;text-decoration:none;border-radius:999px;padding:6px 14px;font-size:15px}
+.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);align-items:center;justify-content:center;font-family:'Fredoka';font-weight:700;margin-right:8px}
+
+/* croquis */
+.map{background:#fff;border:3px solid var(--ink);border-radius:22px;overflow:hidden;margin-top:14px}
+.map svg{display:block;width:100%;height:auto}
+.map p{margin:0;padding:10px 16px 14px;font-size:14px;color:var(--muted)}
+
+/* inventario */
+/* filtros */
+.filters{position:sticky;top:0;z-index:20;background:var(--bg);margin:22px -20px 0;padding:12px 20px 10px;border-bottom:2px dashed rgba(42,33,80,.12)}
+.filters input{width:100%;font:700 17px 'Nunito',sans-serif;color:var(--ink);background:#fff;border:3px solid var(--purple);border-radius:999px;padding:11px 18px;outline:none;box-shadow:0 4px 0 var(--purple)}
+.filters input:focus{border-color:var(--pink);box-shadow:0 4px 0 var(--pink)}
+.cats{display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.cats button{flex:none;font:800 14px 'Nunito',sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--c,var(--purple));border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.cats button[aria-pressed=true]{background:var(--c,var(--purple));color:#fff}
+.cats button small{font-weight:700;opacity:.75;margin-left:3px}
+.empty{margin:30px 0;padding:22px;text-align:center;background:#fff;border:3px dashed var(--pink);border-radius:20px;font-weight:800}
+.item[hidden]{display:none}
+
+.count{margin:26px 0 0;font-family:'Fredoka';font-size:26px;font-weight:600}
+.grid{margin-top:12px;padding-bottom:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.item{--c:var(--pink);background:#fff;border:3px solid var(--c);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 6px 0 var(--c)}
+.pic{background:color-mix(in srgb,var(--c) 14%,#fff);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.pic img,.pic video{width:100%;height:100%;object-fit:contain;display:block}
+.thumbs{display:flex;gap:6px;padding:10px 14px 0}
+.thumbs button{border:3px solid transparent;padding:0;border-radius:10px;overflow:hidden;width:54px;height:54px;background:#eee;cursor:pointer}
+.thumbs button[aria-pressed=true]{border-color:var(--c)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:12px 16px 18px}
+.body h2{font-size:21px;margin:0 0 4px;line-height:1.2;font-weight:600}
+.body p{margin:0;color:var(--muted);font-size:15px}
+.chip{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:#fff;background:var(--c);border-radius:999px;padding:3px 12px}
+
+footer{padding-bottom:60px}
+.contact{background:var(--ink);color:#fff;border-radius:26px;padding:26px}
+.contact h3{margin:0 0 6px;font-size:26px}
+.contact p{margin:0 0 4px;color:#e1ddf3}
+.contact a.wa{display:inline-block;margin-top:12px;background:var(--yellow);color:var(--ink);font-weight:800;text-decoration:none;border-radius:999px;padding:10px 18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="tag">🎁 Gratis · Donación</span>
+    <h1>Regalo cosas de <em>mi mudanza</em></h1>
+    <p>No las vendo, no pido nada a cambio: solo quiero que se vayan a casas donde se usen. Si algo te sirve, es tuyo.</p>
+    <p>Todo se entrega tal como está en las fotos.</p>
+    <div class="more">
+      <span class="big">📸</span>
+      <div>Todavía faltan cosas por fotografiar
+        <small>Vuelve a pasar por aquí: iré subiendo más.</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="how">
+    <div class="step">
+      <h3><span class="num">1</span>Elige</h3>
+      <p>Llévate todo lo que quieras. Sí, todo: no hay límite por persona.</p>
+    </div>
+    <div class="step">
+      <h3><span class="num">2</span>Escríbeme</h3>
+      <p>Por DM o por WhatsApp: +52 33 4376 6398. Dime qué te interesa.</p>
+      <a class="wa" href="https://wa.me/523343766398">💬 Abrir WhatsApp</a>
+    </div>
+    <div class="step">
+      <h3><span class="num">3</span>Pasa por ello</h3>
+      <p>Las cosas están cerca de Santa Tere, por la glorieta Colón, sobre Av. Américas. No aparto nada: se las doy a la primera persona que venga. 🏃</p>
+    </div>
+  </section>
+
+  <section class="map" aria-label="Croquis ilustrativo de la zona">
+    <svg viewBox="280 400 700 680" role="img" aria-label="Croquis ilustrativo: glorieta Colón, Av. Américas y zona aproximada cerca de Santa Tere">
+      <defs>
+        <clipPath id="west"><polygon points="280,400 741,400 520,565 198,1080 280,1080"/></clipPath>
+        <clipPath id="east"><polygon points="545,590 980,590 980,1090 545,1090"/></clipPath>
+      </defs>
+      <rect x="280" y="400" width="700" height="680" fill="#eef7f0"/>
+      <!-- parques -->
+      <ellipse cx="405" cy="470" rx="70" ry="40" fill="#bfe9cf"/>
+      <rect x="815" y="715" width="50" height="55" rx="14" fill="#bfe9cf"/>
+      <rect x="690" y="800" width="75" height="65" rx="16" fill="#ffd6df"/>
+      <!-- calles chicas oeste -->
+      <g clip-path="url(#west)" stroke="#fff" stroke-width="7" stroke-linecap="round">
+        <line x1="280" y1="470" x2="760" y2="470"/><line x1="280" y1="545" x2="760" y2="545"/>
+        <line x1="280" y1="620" x2="760" y2="620"/><line x1="280" y1="695" x2="760" y2="695"/>
+        <line x1="280" y1="770" x2="760" y2="770"/><line x1="280" y1="845" x2="760" y2="845"/>
+        <line x1="280" y1="920" x2="760" y2="920"/>
+        <line x1="340" y1="400" x2="340" y2="1090"/><line x1="420" y1="400" x2="420" y2="1090"/><line x1="490" y1="400" x2="490" y2="1090"/>
+      </g>
+      <!-- calles chicas este -->
+      <g clip-path="url(#east)" stroke="#fff" stroke-width="7" stroke-linecap="round">
+        <line x1="545" y1="660" x2="980" y2="660"/><line x1="545" y1="735" x2="980" y2="735"/>
+        <line x1="545" y1="810" x2="980" y2="810"/><line x1="545" y1="885" x2="980" y2="885"/><line x1="545" y1="960" x2="980" y2="960"/>
+        <line x1="595" y1="590" x2="595" y2="1090"/><line x1="655" y1="590" x2="655" y2="1090"/>
+        <line x1="760" y1="590" x2="760" y2="1090"/><line x1="820" y1="590" x2="820" y2="1090"/><line x1="880" y1="590" x2="880" y2="1090"/>
+      </g>
+      <!-- calles diagonales NE -->
+      <g stroke="#fff" stroke-width="7" stroke-linecap="round">
+        <line x1="550" y1="640" x2="700" y2="500"/><line x1="580" y1="680" x2="760" y2="510"/><line x1="620" y1="700" x2="820" y2="520"/>
+      </g>
+      <!-- avenida diagonal -->
+      <path d="M198 1080 L520 565 Q580 490 741 400 L790 372" fill="none" stroke="#c9c2f5" stroke-width="30" stroke-linecap="round"/>
+      <path d="M198 1080 L520 565 Q580 490 741 400 L790 372" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="12 12"/>
+      <!-- Av. Américas -->
+      <line x1="530" y1="540" x2="530" y2="1090" stroke="#ffd36b" stroke-width="22"/>
+      <line x1="530" y1="540" x2="530" y2="1090" stroke="#fff" stroke-width="2" stroke-dasharray="10 10"/>
+      <text transform="translate(560 908) rotate(90)" font-family="Fredoka,sans-serif" font-size="24" font-weight="600" fill="#8a5a00">Av. Américas</text>
+      <!-- zona aproximada -->
+      <circle cx="665" cy="745" r="205" fill="#ff6b8b" fill-opacity=".2" stroke="#ff4f78" stroke-width="5" stroke-dasharray="14 10"/>
+      <text x="680" y="745" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="30" font-weight="600" fill="#2a2150">cerca de</text>
+      <text x="680" y="782" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="34" font-weight="700" fill="#2a2150">Santa Tere</text>
+      <text x="680" y="835" text-anchor="middle" font-family="Nunito,sans-serif" font-size="22" font-weight="800" fill="#c2365a">zona aproximada</text>
+      <!-- glorieta -->
+      <circle cx="533" cy="520" r="36" fill="#7a5cff" stroke="#fff" stroke-width="6"/>
+      <path d="M533 498 L546 540 L520 540 Z" fill="#fff"/>
+      <text x="533" y="466" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="30" font-weight="700" fill="#5b3fd6" stroke="#eef7f0" stroke-width="6" paint-order="stroke">Glorieta Colón</text>
+    </svg>
+    <p>🗺️ Croquis ilustrativo de la zona, sin escala ni ubicación exacta. La dirección te la paso por mensaje.</p>
+  </section>
+
+  <div class="filters">
+    <input type="search" id="q" placeholder="🔍 Buscar: lámpara, bici, maleta…" aria-label="Buscar cosas" autocomplete="off">
+    <div class="cats" id="cats"></div>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="empty" id="empty" hidden>🙈 No encontré nada con eso. Prueba con otra palabra o quita el filtro.</div>
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    <div class="contact">
+      <h3>¿Te interesa algo? 🙌</h3>
+      <p>Escríbeme por DM o por WhatsApp (+52 33 4376 6398) con el nombre del objeto, o de todos los que quieras.</p>
+      <p>Si algo ya se fue, lo marco aquí.</p>
+      <a class="wa" href="https://wa.me/523343766398">💬 Escribir por WhatsApp</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+const colors=['var(--pink)','var(--teal)','var(--purple)','var(--orange)','#e6a800'];
+const items=[
+ {t:'Mecedora de cuerda estilo Acapulco',d:'Mecedora de metal negro con tejido de cuerda en negro y franja de colores (azul, turquesa, amarillo, vino y blanco).',imgs:['72.jpg'],cat:['hogar','jardin'],chip:'Usada'},
+ {t:'Horno tostador Black+Decker',d:'Horno eléctrico de mesa con tres perillas (temperatura, función y tiempo) y funciones de hornear, mantener caliente, asar y tostar. Incluye charola y parrilla.',imgs:['68.jpg','69.jpg','70.jpg'],cat:['hogar'],chip:'Usado · funciona'},
+ {t:'Lámpara de noche de pingüino',d:'Luz suave que cambia de color con un toquecito. Perfecta para cuarto de niñ@s o buró.',imgs:['01.jpg'],video:'pinguino.mp4',cat:['luz'],chip:'Usado · funciona'},
+ {t:'Luces de cortesía para puerta de auto',d:'Set de 4 piezas, con sensor magnético que se enciende al abrir la puerta. Con instrucciones.',imgs:['02.jpg','03.jpg'],cat:['luz'],chip:'En su caja · funcionan'},
+ {t:'Banco de concreto y madera',d:'Asiento de concreto con tres patas de madera. Sirve de banco, mesita lateral o para plantas.',imgs:['04.jpg'],cat:['hogar'],chip:'Usado'},
+ {t:'Lámpara de escritorio con lupa (Steren)',d:'Cuello flexible, lupa con tapa y luz integrada. Ideal para manualidades o lectura de letra chiquita.',imgs:['05.jpg','06.jpg'],cat:['luz','manu'],chip:'Usada · funciona'},
+ {t:'Cafetera Oster programable',d:'Con pantalla para programar la hora del colado. Ojo: le falta la jarra.',imgs:['08.jpg','07.jpg'],cat:['hogar'],chip:'Usada · sin jarra'},
+ {t:'Cafetera Oster chica (5 tazas)',d:'Jarra de vidrio, compacta y sencilla.',imgs:['09.jpg'],cat:['hogar'],chip:'Usada · funciona'},
+ {t:'Exprimidor de cítricos Proctor Silex',d:'Eléctrico, con jarra graduada de hasta 1 litro.',imgs:['10.jpg'],cat:['hogar'],chip:'Usado · funciona'},
+ {t:'Bocina Bluetooth Airamp MC-1201',d:'Portátil, con luces RGB, pantalla y correa. Incluye su caja.',imgs:['11.jpg'],cat:['luz'],chip:'Con su caja · funciona'},
+ {t:'Luz LED de seguridad con sensor de movimiento',d:'Marca Lepower, doble cabezal ajustable para exterior. Sigue en su caja, con las piezas en bolsa.',imgs:['12.jpg'],cat:['luz'],chip:'En su caja · funciona'},
+ {t:'Wyze Bulb Cam',d:'Cámara en foco (socket E26) con luz de 800 lúmenes y diseño telescópico. También tiene sensor de movimiento e identificador de objetos. Incluye su caja.',imgs:['13.jpg'],cat:['luz'],chip:'Con su caja · funciona'},
+ {t:'Nebulizador compresor Nebucor P-103',d:'Para niños y adultos. Incluye su caja.',imgs:['14.jpg'],cat:['salud'],chip:'Con su caja · funciona'},
+ {t:'Audífonos Logitech con micrófono',d:'Diadema con micrófono, ideales para videollamadas y clases en línea. En su empaque.',imgs:['15.jpg'],cat:['luz'],chip:'En su empaque · funcionan'},
+ {t:'Ventosa para vidrio (Fumetax)',d:'Ventosa de succión con asa, 118 mm de diámetro, soporta hasta 40 kg. Con su caja.',imgs:['16.jpg'],cat:['hogar'],chip:'Con su caja'},
+ {t:'Dos calefactores de ambiente',d:'Uno chico rojo (Ambient) y uno tipo torre (Master Craft). Se regalan juntos o por separado.',imgs:['17.jpg'],cat:['hogar'],chip:'Usados · funcionan'},
+ {t:'Bomba de pie inflable (Quechua)',d:'Para inflar colchones, kayaks, albercas y similares. Con manguera.',imgs:['18.jpg'],cat:['viaje','bici'],chip:'Usada · funciona'},
+ {t:'Tijera de podar de brazo largo (Schmidt)',d:'Para ramas y arbustos.',imgs:['19.jpg'],cat:['jardin'],chip:'Usada · funciona'},
+ {t:'Productos de bici variados',d:'Cámaras 700x25/28 con válvula francesa (y una de 700x38), porta botella azul, reflejantes de tobillo, diablitos, palancas para llanta y un mini tripié para celular.',imgs:['20.jpg','21.jpg','22.jpg','23.jpg'],cat:['bici'],chip:'Varias piezas'},
+ {t:'Kit de bordado',d:'Aguja mágica (punch needle) en su empaque, bastidores de madera, estambre de colores, fieltro y tela, y una cajita con agujas.',imgs:['24.jpg'],cat:['manu'],chip:'Varias piezas'},
+ {t:'Botas impermeables cubre zapato',d:'Para proteger el calzado de la lluvia y el lodo, con botones para ajustarlas. Hay dos tallas: 40/41 y 44/45.',imgs:['27.jpg','25.jpg','26.jpg'],cat:['bici','viaje'],chip:'2 tallas: 40/41 y 44/45'},
+ {t:'Parrilla delantera plegable para bici',d:'Parrilla metálica delantera con resortes y patas con orificios para fijarla a la bicicleta.',imgs:['28.jpg','29.jpg'],cat:['bici'],chip:'Usado'},
+ {t:'Bolsa de manubrio para bici',d:'Bolsa para el manubrio con cierres, correas y detalles reflejantes, con varios compartimentos.',imgs:['30.jpg','31.jpg'],cat:['bici'],chip:'Usada'},
+ {t:'Cinco mochilas',d:'Dos mochilas grises Qlik (tipo laptop), dos de excursión en azul (una grande y una mediana) y una Abus azul marino impermeable. Se regalan juntas o por separado.',imgs:['32.jpg'],cat:['viaje'],chip:'Usadas'},
+ {t:'Sombrilla Decathlon Paruv 160 Windstop',d:'Sombrilla de 160 cm con protección UPF 50+, para dos personas y resistente a viento de hasta 20 km/h. Incluye su funda.',imgs:['34.jpg','33.jpg'],cat:['viaje'],chip:'Con su funda'},
+ {t:'Alarma inalámbrica para puerta o ventana',d:'Alarma con sensor magnético y control remoto, según la caja. Sigue en su caja.',imgs:['35.jpg'],cat:['luz'],chip:'En su caja · funciona'},
+ {t:'Mini mochila para perrito (bolsitas de popó)',d:'Mini mochila de mezclilla con parches de estrella, hueso, corazón-mundo y huellita, para llevar las bolsitas de popó en los paseos.',imgs:['36.jpg'],cat:['viaje'],chip:'Usada'},
+ {t:'Lámpara LED de brazo articulado',d:'Lámpara LED de barra con brazo articulado negro con resortes y pinza para fijarla al borde de una mesa o escritorio.',imgs:['37.jpg'],cat:['luz'],chip:'Usada · funciona'},
+ {t:'Portarretrato de vidrio curvo',d:'Marco horizontal de vidrio curvo con borde biselado y marco metálico plateado.',imgs:['38.jpg'],cat:['hogar'],chip:'Usado'},
+ {t:'Correas para maleta con candado',d:'Dos correas negras largas para asegurar maletas, ambas con candado de combinación tipo TSA.',imgs:['39.jpg'],cat:['viaje'],chip:'Usadas'},
+ {t:'Mesa de luz para calcar AMYTY',d:'Tablero de luz plano marca AMYTY con regla en los bordes, útil para calcar, dibujar o bordar.',imgs:['40.jpg'],cat:['luz','manu'],chip:'Usada · funciona'},
+ {t:'Pistola para silicón',d:'Pistola eléctrica verde para aplicar silicón caliente, con su cable.',imgs:['41.jpg'],cat:['manu'],chip:'Usada · funciona'},
+ {t:'Sobres con burbuja y block de papel albanene',d:'Dos sobres amarillos acolchados con burbuja y un block carta Albanene 90/95 de 25 hojas, marca Rayter.',imgs:['42.jpg'],cat:['manu'],chip:'Papelería'},
+ {t:'Repisa de madera roja y verde',d:'Repisa de madera pintada en rojo por dentro y verde por fuera, con tres compartimentos. Para colgar o poner sobre un mueble.',imgs:['43.jpg','44.jpg'],cat:['hogar'],chip:'Usada'},
+ {t:'Cosmetiquera colgante Amazon Basics',d:'Bolsa negra de viaje con gancho para colgar, compartimentos de malla y bolsillos con cierre.',imgs:['45.jpg','46.jpg'],cat:['viaje'],chip:'Usada'},
+ {t:'Organizador de documentos de viaje Amazon Basics',d:'Cartera con cierre alrededor, compartimentos para tarjetas y documentos, bolsillos de malla y con cierre.',imgs:['48.jpg','47.jpg'],cat:['viaje'],chip:'Usado'},
+ {t:'Báscula de baño Sarhome',d:'Báscula digital de vidrio color rosa, con capacidad máxima de 180 kg.',imgs:['49.jpg'],cat:['hogar'],chip:'Usada · funciona'},
+ {t:'Dos pares de aletas de natación',d:'Un par naranja con gris (marca Finis) y un par amarillo con correas ajustables.',imgs:['50.jpg'],cat:['bici'],chip:'2 pares'},
+ {t:'Alcancía de mono con sonido',d:'Alcancía de peluche: mono café con playera naranja y cola larga, que suena cuando le metes dinero. Le faltan las baterías.',imgs:['51.jpg','52.jpg'],cat:['juegos'],chip:'Sin baterías'},
+ {t:'Cepillo quita pelusa con base',d:'Cepillo azul con mango y base de plástico para guardarlo y limpiarlo, tipo para quitar pelusa y pelo de ropa o sillones.',imgs:['53.jpg','54.jpg'],cat:['hogar'],chip:'Usado'},
+ {t:'Maleta negra Mainstate',d:'Maleta de ruedas con jaladera retráctil y bolsillos frontales con cierre.',imgs:['56.jpg'],cat:['viaje'],chip:'Usada'},
+ {t:'Maleta azul marino con detalles café',d:'Maleta de ruedas marca L’equipage Travelware, con jaladera, bolsillos con cierre y esquinas reforzadas.',imgs:['57.jpg'],cat:['viaje'],chip:'Usada'},
+ {t:'Bomba eléctrica Coleman Quickpump 120V',d:'Bomba universal para colchones inflables, de 120 V. Sigue en su caja.',imgs:['58.jpg'],cat:['viaje'],chip:'En su caja · funciona'},
+ {t:'Muletas de aluminio',d:'Par de muletas ajustables con acolchado en las axilas y en las manijas.',imgs:['59.jpg'],cat:['salud'],chip:'Usadas'},
+ {t:'Dos colchonetas inflables Intex Jr. Cot',d:'Colchonetas para campar, tamaño Jr. Cot (67 cm x 1.84 m x 17 cm). Siguen en sus cajas.',imgs:['60.jpg'],cat:['viaje'],chip:'En su caja'},
+ {t:'Juegos de mesa y rompecabezas',d:'Monopoly, Twister, UNO Stacko, Operando (versión de viaje), No pierdas la calma, Reto Botella, 100 Mexicanos Dijeron, Afortunada, Dungeons & Dragons Starter Set, un rompecabezas XXL de 100 piezas (Ravensburger) y Play with Tools. Se regalan juntos o por separado.',imgs:['61.jpg'],cat:['juegos'],chip:'11 juegos'},
+ {t:'Maceta en forma de corazón',d:'Maceta grande en forma de corazón, ideal para suculentas o cactus pequeños.',imgs:['62.jpg'],cat:['jardin'],chip:'Usada'},
+ {t:'Dos banquitos de plástico',d:'Uno morado con verde (Kids II) y uno azul antiderrapante con agarradera. Se regalan juntos o por separado.',imgs:['63.jpg'],cat:['hogar'],chip:'Usados'},
+ {t:'Maceta en forma de regadera',d:'Maceta decorativa de lámina azul con florecitas caladas y borde plateado.',imgs:['64.jpg','65.jpg'],cat:['jardin'],chip:'Usada'},
+ {t:'Termo Hidranur',d:'Termo azul degradado con tapa metálica.',imgs:['66.jpg'],cat:['hogar'],chip:'Usado'},
+ {t:'Quemador de incienso de cascada INNOZEN',d:'Quemador de cerámica turquesa con efecto de humo en cascada (backflow). Incluye su caja y una bolsita de conos de incienso.',imgs:['67.jpg'],cat:['hogar'],chip:'Con su caja · funciona'},
+ {t:'Tres repisas de madera tipo revistero',d:'Tres repisas de madera con acabado claro y separadores, tipo revistero, para colgar en la pared.',imgs:['71.jpg'],cat:['hogar'],chip:'3 piezas'},
+ {t:'Pantalla tejida de mimbre',d:'Pantalla artesanal tejida en mimbre para lámpara, con su aro metálico.',imgs:['73.jpg','74.jpg'],cat:['luz','hogar'],chip:'Usada'},
+ {t:'Teclado inalámbrico Miniso',d:'Teclado con teclas redondas en tonos menta, azul y crema. Incluye su caja.',imgs:['75.jpg'],cat:['luz'],chip:'Con su caja · funciona'},
+ {t:'Maletín para laptop mini o tablet',d:'Maletín gris oscuro con correa ajustable para el hombro, dos bolsillos frontales con cierre y una entrada para audífonos.',imgs:['76.jpg','77.jpg'],cat:['viaje'],chip:'Usado'}
+];
+const grid=document.getElementById('grid');
+items.forEach((it,n)=>{
+  const el=document.createElement('article');el.className='item';el.style.setProperty('--c',colors[n%colors.length]);
+  const pic=document.createElement('div');pic.className='pic';
+  const show=(src)=>{pic.innerHTML='';const i=new Image();i.src='img/'+src;i.alt=it.t;i.loading='lazy';pic.appendChild(i)};
+  const showVideo=()=>{pic.innerHTML='';const v=document.createElement('video');v.src=it.video;v.poster='img/01.jpg';v.controls=true;v.playsInline=true;v.muted=true;v.loop=true;pic.appendChild(v);v.play().catch(()=>{})};
+  show(it.imgs[0]);el.appendChild(pic);
+  const opts=it.imgs.map(s=>({img:s})).concat(it.video?[{video:1}]:[]);
+  if(opts.length>1){
+    const th=document.createElement('div');th.className='thumbs';
+    opts.forEach((o,idx)=>{
+      const b=document.createElement('button');b.setAttribute('aria-label','Ver foto '+(idx+1));
+      b.setAttribute('aria-pressed',idx===0);
+      b.innerHTML='<img src="img/'+(o.img||it.imgs[0])+'" alt="">';
+      b.onclick=()=>{th.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false));b.setAttribute('aria-pressed',true);o.video?showVideo():show(o.img)};
+      th.appendChild(b);
+    });
+    el.appendChild(th);
+  }
+  const body=document.createElement('div');body.className='body';
+  body.innerHTML='<h2></h2><p></p><span class="chip"></span>';
+  body.querySelector('h2').textContent=it.t;body.querySelector('p').textContent=it.d;body.querySelector('.chip').textContent=it.chip;
+  el.appendChild(body);grid.appendChild(el);it.el=el;
+});
+
+const cats=[['todo','🎁 Todo'],['luz','💡 Luz y electrónica'],['hogar','🏠 Hogar y cocina'],['bici','🚲 Bici y deporte'],['viaje','🧳 Viaje y camping'],['manu','✂️ Manualidades y papelería'],['jardin','🌱 Jardín y plantas'],['juegos','🧸 Juegos y peluches'],['salud','🩺 Salud'],['funciona','✅ Funciona']];
+const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const works=it=>/funciona/.test(it.chip);
+const inCat=(it,c)=>c==='todo'||(c==='funciona'?works(it):it.cat.includes(c));
+let curCat='todo',curQ='';
+const catBox=document.getElementById('cats'),countEl=document.getElementById('count'),emptyEl=document.getElementById('empty');
+const catBtns={};
+cats.forEach(([k,l],i)=>{
+  const b=document.createElement('button');b.type='button';
+  b.style.setProperty('--c',colors[i%colors.length]);
+  b.onclick=()=>{curCat=k;update()};
+  catBox.appendChild(b);catBtns[k]=[b,l];
+});
+function update(){
+  const q=norm(curQ.trim());
+  const matchQ=it=>!q||norm(it.t+' '+it.d+' '+it.chip).includes(q);
+  let shown=0;
+  items.forEach(it=>{const ok=matchQ(it)&&inCat(it,curCat);it.el.hidden=!ok;if(ok)shown++});
+  cats.forEach(([k])=>{
+    const [b,l]=catBtns[k];const n=items.filter(it=>matchQ(it)&&inCat(it,k)).length;
+    b.innerHTML=l+' <small>'+n+'</small>';b.setAttribute('aria-pressed',k===curCat);
+  });
+  countEl.textContent=(curCat==='todo'&&!q)?'✨ '+items.length+' cosas para llevarte':'✨ '+shown+' de '+items.length+' cosas';
+  emptyEl.hidden=shown>0;
+}
+document.getElementById('q').addEventListener('input',e=>{curQ=e.target.value;update()});
+update();
+</script>
+</body>
+</html>
