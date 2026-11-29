@@ -59,10 +59,10 @@ header p{font-size:18px;color:var(--muted);max-width:620px;margin:0 0 8px}
 .cats button small{font-weight:700;opacity:.75;margin-left:3px}
 .empty{margin:30px 0;padding:22px;text-align:center;background:#fff;border:3px dashed var(--pink);border-radius:20px;font-weight:800}
 .item[hidden]{display:none}
-.avail{display:flex;gap:8px;margin-top:12px}
-.avail button{flex:1;min-width:0;font:800 13.5px 'Nunito',sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:7px 6px;cursor:pointer;white-space:nowrap}
+.avail{display:flex;gap:5px;margin-top:12px}
+.avail button{flex:1 1 auto;white-space:nowrap;font:800 12.5px 'Nunito',sans-serif;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:6px 4px;cursor:pointer;white-space:nowrap}
 .avail button[aria-pressed=true]{background:var(--ink);color:#fff}
-.avail button small{font-weight:700;opacity:.75;margin-left:3px}
+.avail button small{font-weight:700;opacity:.75;margin-left:2px}
 .item{position:relative}
 .item.ap .pic img,.item.ap .pic video{filter:grayscale(.85);opacity:.6}
 .item.ap{box-shadow:0 6px 0 #b9b3c9;border-color:#b9b3c9}
@@ -282,9 +282,9 @@ const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const works=it=>/funciona/.test(it.chip);
 const inCat=(it,c)=>c==='todo'||(c==='funciona'?works(it):it.cat.includes(c));
 let curCat='todo',curQ='',curAv='disp';
-const avOk=it=>curAv==='all'||(curAv==='ap'?!!it.ap:!it.ap&&!it.gone);
+const avOk=it=>curAv==='all'||(curAv==='ap'?!!it.ap:curAv==='gone'?!!it.gone:!it.ap&&!it.gone);
 const avBox=document.getElementById('avail'),avBtns={};
-[['disp','✅ Disponible'],['ap','🔒 Apartado'],['all','Todo']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.onclick=()=>{curAv=k;update()};avBox.appendChild(b);avBtns[k]=[b,l]});
+[['disp','Disponible'],['ap','Apartado'],['gone','Ya se fue'],['all','Todo']].forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.onclick=()=>{curAv=k;update()};avBox.appendChild(b);avBtns[k]=[b,l]});
 const catBox=document.getElementById('cats'),countEl=document.getElementById('count'),emptyEl=document.getElementById('empty');
 const catBtns={};
 cats.forEach(([k,l],i)=>{
@@ -302,17 +302,17 @@ function update(){
     const [b,l]=catBtns[k];const n=items.filter(it=>matchQ(it)&&inCat(it,k)&&avOk(it)).length;
     b.innerHTML=l+' <small>'+n+'</small>';b.setAttribute('aria-pressed',k===curCat);
   });
-  [['disp',it=>!it.ap&&!it.gone],['ap',it=>!!it.ap],['all',()=>true]].forEach(([k,f])=>{
+  [['disp',it=>!it.ap&&!it.gone],['ap',it=>!!it.ap],['gone',it=>!!it.gone],['all',()=>true]].forEach(([k,f])=>{
     const [b,l]=avBtns[k];const n=items.filter(it=>matchQ(it)&&inCat(it,curCat)&&f(it)).length;
     b.innerHTML=l+' <small>'+n+'</small>';b.setAttribute('aria-pressed',k===curAv);
   });
-  const lbl=curAv==='disp'?'disponibles':curAv==='ap'?'apartadas':'en total';
+  const lbl=curAv==='disp'?'disponibles':curAv==='ap'?'apartadas':curAv==='gone'?'entregadas':'en total';
   const tot=items.filter(it=>avOk(it)).length;
-  countEl.textContent=(curCat==='todo'&&!q)?'✨ '+shown+' cosas '+(curAv==='all'?'en total':curAv==='ap'?lbl:lbl+' para llevarte'):'✨ '+shown+' de '+tot+' cosas '+lbl;
+  countEl.textContent=(curCat==='todo'&&!q)?'✨ '+shown+' cosas '+(curAv==='all'?'en total':curAv==='disp'?lbl+' para llevarte':lbl):'✨ '+shown+' de '+tot+' cosas '+lbl;
   emptyEl.hidden=shown>0;
   if(!shown){
     const hid=curAv==='disp'&&items.some(it=>(it.ap||it.gone)&&matchQ(it)&&inCat(it,curCat));
-    emptyEl.textContent=hid?'🔒 Eso que buscas ya no está disponible (apartado o entregado). Toca “Todo” para verlo.':'🙈 No encontré nada con eso. Prueba con otra palabra o quita el filtro.';
+    emptyEl.textContent=hid?'🔒 Eso que buscas ya no está disponible (apartado o entregado). Toca “Apartado”, “Ya se fue” o “Todo” para verlo.':'🙈 No encontré nada con eso. Prueba con otra palabra o quita el filtro.';
   }
 }
 document.getElementById('q').addEventListener('input',e=>{curQ=e.target.value;update()});
